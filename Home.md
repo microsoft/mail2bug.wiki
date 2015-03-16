@@ -1,3 +1,3 @@
 # Getting Started
-* [[Basic setup|BasicSetup]]
+* [[Basic setup|Basic Setup]]
 * [[Configuration File Reference|ConfigReference]]
