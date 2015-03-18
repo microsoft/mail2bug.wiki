@@ -41,7 +41,16 @@ The focus is on getting you up and running quickly, skipping over advanced featu
   * CacheQueryFile - The path to a file containing the query to be used for populating the work-item cache. If a work item is not captured by the query, new messages on the thread that created the item would create a new item instead of appending to the existing one. The standard set up is to provide a query that pulls all the items created by the mail2bug service account (regardless of state). [TBD - steps for creating the query file]
   * SimulationMode - should be 'false' 
   * NamesListFieldName - should be the name of the field that contains all the valid user names - usually points to the "Assigned To" field
-* 'WorkItemSettings' element
+* 'WorkItemSettings' element - This is where you set the rules governing how work items are created 
+  * 'ConversationIndexFieldName' element - contains the name of the field that will contain the email conversation index.
+    * The conversation ID is how mail2bug correlates email threads and work items 
+    * Text field - with capacity for 200 characters or more (conversation IDs can get pretty long for long email threads)
+      * You can use lower capacity fields, but if the conversation ID is longer than the capacity, it won't be properly saved and you'll likely get duplicate work items for replies, instead of getting them to add a comment on an existing work item.
+  * DefaultFieldValues element - this is where you set the default values to be assigned for fields when a new work item is created
+    * It's a list of DefaultValueDefinition elements
+    * Each such element has a Field attribute and a Value attributes - you set the Field attribute to the name of the field, and the Value attribute to the desired default value
+    * It's important to set defaults for all mandatory fields, otherwise work-item creation would fail
+  * For this basic setup, ignore the 'Mnemonics' and 'DateBasedOverrides' nodes and remove them from the config file. More details on these nodes and how to use them in the [[Config file reference|ConfigReference]] page
 * 'EmailSettings' element
 
 ## Common errors
