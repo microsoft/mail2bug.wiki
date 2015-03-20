@@ -37,35 +37,37 @@ The focus is on getting you up and running quickly, skipping over advanced featu
 * Use the configuration example given in the Documentation folder of the project as a basis - [Mail2BugConfigExample.xml](https://github.com/Microsoft/mail2bug/blob/master/Documentation/Mail2BugConfigExample.xml)
 * The 'InstanceConfig' node is the one that defines the configuration for your service instance
   * The 'Instances' node can contain multiple 'InstanceConfig' elements inside it, and all these instances would run in the same process. This allows mail2bug to scale to serving many instances on a single server (it's been tested with 50+ active instances processing hundreds of emails on a daily basis, with a very minor memory footprint and negligible CPU usage). For more details and advice on setting up multiple instances, see [[Setting up multiple instances on a single server]]
-* 'Instance Name' - used for logging purposes. Pick a name of your liking.
-* 'TfsServerConfig' node - contains the details required for connecting to your TFS server and creating items:
-  * CollectionUri - The TFS collection URL for your TFS server. Examples:
+* __Instance Name__ - used for logging purposes. Pick a name of your liking.
+* __TfsServerConfig__ node - contains the details required for connecting to your TFS server and creating items:
+  * __CollectionUri__ - The TFS collection URL for your TFS server. Examples:
     * http://server:8080/tfs/YourColllection/ (on-prem)
     * https://name.visualstudio.com/DefaultCollection/ (VS Online)
-  * Project - Your TFS project name
-  * WorkItemTemplate - The type of work item that you would like to create from email threads
-    * Most commonly this is set to 'Bug'
-  * CacheQueryFile - The path to a file containing the query to be used for populating the work-item cache. If a work item is not captured by the query, new messages on the thread that created the item would create a new item instead of appending to the existing one. The standard set up is to provide a query that pulls all the items created by the mail2bug service account (regardless of state). [TBD - steps for creating the query file]
-  * SimulationMode - should be 'false' 
-  * NamesListFieldName - should be the name of the field that contains all the valid user names - usually points to the "Assigned To" field
-* 'WorkItemSettings' node - This is where you set the rules governing how work items are created 
-  * 'ConversationIndexFieldName' - contains the name of the field that will contain the email conversation index.
+  * __Project__ - Your TFS project name
+  * __WorkItemTemplate__ - The type of work item that you would like to create from email threads
+    * Most commonly this is set to __'Bug'__
+  * __CacheQueryFile__ - The path to a file containing the query to be used for populating the work-item cache. If a work item is not captured by the query, new messages on the thread that created the item would create a new item instead of appending to the existing one. The standard set up is to provide a query that pulls all the items created by the mail2bug service account (regardless of state). [TBD - steps for creating the query file]
+  * __SimulationMode__ - set to __'false'__
+  * __NamesListFieldName__ - set this value to __"Assigned To"__
+    * Should be the name of a field that contains all the valid user names - if for some reason "Assigned To" is not the right field for your instance, replace this value with the correct one
+* __'WorkItemSettings'__ node - This is where you set the rules governing how work items are created 
+  * __'ConversationIndexFieldName'__ - contains the name of the field that will contain the email conversation index.
     * The conversation ID is how mail2bug correlates email threads and work items 
     * Text field - with capacity for 200 characters or more (conversation IDs can get pretty long for long email threads)
       * You can use lower capacity fields, but if the conversation ID is longer than the capacity, it won't be properly saved and you'll likely get duplicate work items for replies, instead of getting them to add a comment on an existing work item.
-  * DefaultFieldValues - this is where you set the default values to be assigned for fields when a new work item is created
+  * __DefaultFieldValues__ - this is where you set the default values to be assigned for fields when a new work item is created
     * It's a list of DefaultValueDefinition elements
     * Each such element has a Field attribute and a Value attributes - you set the Field attribute to the name of the field, and the Value attribute to the desired default value
     * It's important to set defaults for all mandatory fields, otherwise work-item creation would fail
   * For this basic setup, ignore the 'Mnemonics' and 'DateBasedOverrides' nodes and remove them from the config file. More details on these nodes and how to use them in the [[Config file reference|ConfigReference]] page
-* 'EmailSettings' node - contains settings related to accessing the email account and processing individual emails
-  * ServiceType - Can be either EWSByRecipients or EWSByFolder. For the basic setup, we'll be using EWSByRecipient
-    * EWSByRecipient means that mail2bug will process all incoming messages that have a specific recipient in the 'to' or 'cc' lines 
-  * Recipients - email address (or display name) of the recipients for which you'd like to process emails. If you want to process all incoming emails, you can leave this value empty.
-  * EWSMailboxAddress - the email address to monitor for incoming emails
-  * EWSUsername - the username to use for logging into the email address. Usually, this would be the same as the email address, but when that doesn't work, try a username of the form 'DOMAIN\username'
-  * EWSPasswordFile - Path to the DPAPI encrypted file that contains the password that should be used for logging in
-  * SendAckEmails - Should mail2bug send a reply when creating a new item. Recommended value: 'true'
-  * AckEmailsRecipientsAll - Should the reply email be send to all recipients of the original message, or just the sender? 'true' means "Reply All", 'false' mans "Reply". Recommended value: 'true'
-  * ReplyTemplate - HTML file containing a template for the reply email. [BUGID] and [TFSCollectionUri] in the template will be replaced with the ID of the work item that was created, and the URI to the TFS collection (useful for adding a link to the bug) respectively
-  * AppendOnlyEmailTitleRegex, AppendOnlyEmailBodyRegex, and ExplicitOverridesRegex - for these elements, use the values from the [sample config file](https://github.com/Microsoft/mail2bug/blob/master/Documentation/Mail2BugConfigExample.xml)
+* __EmailSettings__ node - contains settings related to accessing the email account and processing individual emails
+  * __ServiceType__ - set to **EWSByRecipient**
+  * __Recipients__ - leave the value __blank__
+    * If you want to process only incoming messages with a specific email address (or display name) in the To or CC lines, put that address as the value of recipients (multiple addresses can be used, separated by ';').
+  * __EWSMailboxAddress__ - the email address to monitor for incoming emails, e.g. abc@def.com
+  * __EWSUsername__ - the username to use for logging into the email address. Set it to be the same as EWSMailboxAddress
+    * If you get failures to log in to EWS, try replacing it with a username of the form __'DOMAIN\username'__
+  * __EWSPasswordFile__ - Path to the DPAPI encrypted file that contains the password that should be used for logging in - you've created this file in an earlier step
+  * __SendAckEmails__ - Should mail2bug send a reply when creating a new item. Recommended value: __'true'__
+  * __AckEmailsRecipientsAll__ - Should the reply email be send to all recipients of the original message, or just the sender? 'true' means "Reply All", 'false' mans "Reply". Recommended value: __'true'__
+  * __ReplyTemplate__ - HTML file containing a template for the reply email. [BUGID] and [TFSCollectionUri] in the template will be replaced with the ID of the work item that was created, and the URI to the TFS collection (useful for adding a link to the bug) respectively
+  * __AppendOnlyEmailTitleRegex__, __AppendOnlyEmailBodyRegex__, and __ExplicitOverridesRegex__ - for these elements, use the values from the [sample config file](https://github.com/Microsoft/mail2bug/blob/master/Documentation/Mail2BugConfigExample.xml)
