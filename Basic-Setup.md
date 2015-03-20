@@ -71,3 +71,28 @@ The focus is on getting you up and running quickly, skipping over advanced featu
   * __AckEmailsRecipientsAll__ - Should the reply email be send to all recipients of the original message, or just the sender? 'true' means "Reply All", 'false' mans "Reply". Recommended value: __'true'__
   * __ReplyTemplate__ - HTML file containing a template for the reply email. [BUGID] and [TFSCollectionUri] in the template will be replaced with the ID of the work item that was created, and the URI to the TFS collection (useful for adding a link to the bug) respectively
   * __AppendOnlyEmailTitleRegex__, __AppendOnlyEmailBodyRegex__, and __ExplicitOverridesRegex__ - for these elements, use the values from the [sample config file](https://github.com/Microsoft/mail2bug/blob/master/Documentation/Mail2BugConfigExample.xml)
+
+### First run
+Start a command prompt (cmd.exe/powershell) under the same user credentials as the ones with which the tool will be running. Change to the directory of mail2bug and run mail2bug.exe - monitor logs and results and troubleshoot accordingly (see also common errors with initial setup below).
+
+### Scheduled task
+Create a scheduled task to run the tool (in windows task scheduler). Since the tool exits every X iterations (where X is configurable in the app.config), you'll need to make this task recurring. Recommended settings:
+  * Set it to run under the credentials of a user that has access to the TFS server (for on-prem TFS servers)
+  * Set the directory where Mail2Bug.exe is as the “start in” parameter
+  * Set it as a daily task starting at midnight and set it to repeat every 5 minutes
+    * Set it such that if the previous instance has not finished running yet, it would wait for it to finish first, before starting a new instance (supported by windows task scheduler)
+  * Set the task to run even when no user is logged in
+
+### First run
+Run the task manually (right click->run) and monitor the logs and results to ensure that all is working correctly.
+Use the logs to detect
+
+## Common errors/Troubleshooting
+Common errors that happen upon the first setup:
+  * Can't connect to Exchange/EWS 
+    * This usually indicates a bad username or password - verify that both are correct
+    * Is there an exception thrown when trying to read the password from the file - that means the file was created when running with user credentials different from the one use to run mail2bug
+  * Error when creating a new work item - usually the log would indicate that a specific field was invalid. Make sure the field has a valid default value.
+  * Error connecting to TFS
+    * Verify that the collection URI is correct
+    * Verify the login credentials are correct
