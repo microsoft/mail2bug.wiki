@@ -26,7 +26,7 @@ The focus is on getting you up and running quickly, skipping over advanced featu
   * _Make sure to run it under the same credentials that mail2bug.exe will run with_
   * The commandline is `DpapiTool.exe write /Data=<password> /Out=password.bin`
 * Set up some basic rules in Exchange
-  * IMPORTANT: This rules need to be '''server side''' rules, since you don't want to rely on Outlook running on some machines to apply them
+  * IMPORTANT: This rules need to be **server side** rules, since you don't want to rely on Outlook running on some machines to apply them
   * Rule 1: Delete all incoming emails from "self" (i.e. from the email address used as the end-point)
     * Since mail2bug will be replying to emails for which it creates a new work item, you want to avoid processing those emails
   * Rules 2: Set a retention policy of 1 week for every incoming email 
@@ -69,6 +69,3 @@ The focus is on getting you up and running quickly, skipping over advanced featu
   * AckEmailsRecipientsAll - Should the reply email be send to all recipients of the original message, or just the sender? 'true' means "Reply All", 'false' mans "Reply". Recommended value: 'true'
   * ReplyTemplate - HTML file containing a template for the reply email. [BUGID] and [TFSCollectionUri] in the template will be replaced with the ID of the work item that was created, and the URI to the TFS collection (useful for adding a link to the bug) respectively
   * AppendOnlyEmailTitleRegex, AppendOnlyEmailBodyRegex, and ExplicitOverridesRegex - for these elements, use the values from the [sample config file](https://github.com/Microsoft/mail2bug/blob/master/Documentation/Mail2BugConfigExample.xml)
-
-
-## Common errors
