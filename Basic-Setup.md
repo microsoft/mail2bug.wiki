@@ -45,7 +45,8 @@ The focus is on getting you up and running quickly, skipping over advanced featu
   * __Project__ - Your TFS project name
   * __WorkItemTemplate__ - The type of work item that you would like to create from email threads
     * Most commonly this is set to __'Bug'__
-  * __CacheQueryFile__ - The path to a file containing the query to be used for populating the work-item cache. If a work item is not captured by the query, new messages on the thread that created the item would create a new item instead of appending to the existing one. The standard set up is to provide a query that pulls all the items created by the mail2bug service account (regardless of state). [TBD - steps for creating the query file]
+  * __CacheQueryFile__ - The path to a file containing the query to be used for populating the work-item cache. If a work item is not captured by the query, new messages on the thread that created the item would create a new item instead of appending to the existing one. The standard set up is to provide a query that pulls all the items created by the mail2bug service account (regardless of state).
+    * To create the query file, just create the query in a visual studio and save it locally to a file. Place the file where the other configuration files are and put the path to that file in the CacheQueryFile setting.
   * __SimulationMode__ - set to __'false'__
   * __NamesListFieldName__ - set this value to __"Assigned To"__
     * Should be the name of a field that contains all the valid user names - if for some reason "Assigned To" is not the right field for your instance, replace this value with the correct one
