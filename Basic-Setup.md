@@ -53,7 +53,7 @@ The focus is on getting you up and running quickly, skipping over advanced featu
 * __'WorkItemSettings'__ node - This is where you set the rules governing how work items are created 
   * __'ConversationIndexFieldName'__ - contains the name of the field that will contain the email conversation index.
     * The conversation ID is how mail2bug correlates email threads and work items 
-    * Text field - with capacity for 200 characters or more (conversation IDs can get pretty long for long email threads)
+    * Should be a standard TFS text field
       * You can use lower capacity fields, but if the conversation ID is longer than the capacity, it won't be properly saved and you'll likely get duplicate work items for replies, instead of getting them to add a comment on an existing work item.
   * __DefaultFieldValues__ - this is where you set the default values to be assigned for fields when a new work item is created
     * It's a list of DefaultValueDefinition elements
