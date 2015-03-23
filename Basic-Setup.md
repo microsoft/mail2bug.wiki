@@ -1,5 +1,5 @@
 This page walks through setting up a basic mail2bug instance  
-The focus is on getting you up and running quickly, skipping over advanced features. For full config file reference, see the [[Config file reference|ConfigReference]]
+The focus is on getting you up and running quickly, skipping over advanced features. For full config file reference, see the [Config file reference](https://github.com/Microsoft/mail2bug/blob/master/Documentation/FullyAnnotatedConfigReference.xml)
 
 ## Prerequisites
 * An exchange mailbox to be used as the end-point for receiving emails 
@@ -59,7 +59,7 @@ The focus is on getting you up and running quickly, skipping over advanced featu
     * It's a list of DefaultValueDefinition elements
     * Each such element has a Field attribute and a Value attributes - you set the Field attribute to the name of the field, and the Value attribute to the desired default value
     * It's important to set defaults for all mandatory fields, otherwise work-item creation would fail
-  * For this basic setup, ignore the 'Mnemonics' and 'DateBasedOverrides' nodes and remove them from the config file. More details on these nodes and how to use them in the [[Config file reference|ConfigReference]] page
+  * For this basic setup, ignore the 'Mnemonics' and 'DateBasedOverrides' nodes and remove them from the config file. More details on these nodes and how to use them in the [Config file reference](https://github.com/Microsoft/mail2bug/blob/master/Documentation/FullyAnnotatedConfigReference.xml)
 * __EmailSettings__ node - contains settings related to accessing the email account and processing individual emails
   * __ServiceType__ - set to **EWSByRecipient**
   * __Recipients__ - leave the value __blank__
