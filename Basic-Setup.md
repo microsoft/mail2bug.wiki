@@ -36,7 +36,9 @@ The focus is on getting you up and running quickly, skipping over advanced featu
 ### Configuration
 * Use the configuration example given in the Documentation folder of the project as a basis - [Mail2BugConfigExample.xml](https://github.com/Microsoft/mail2bug/blob/master/Documentation/Mail2BugConfigExample.xml)
 * The 'InstanceConfig' node is the one that defines the configuration for your service instance
-  * The 'Instances' node can contain multiple 'InstanceConfig' elements inside it, and all these instances would run in the same process. This allows mail2bug to scale to serving many instances on a single server (it's been tested with 50+ active instances processing hundreds of emails on a daily basis, with a very minor memory footprint and negligible CPU usage). For more details and advice on setting up multiple instances, see [[Setting up multiple instances on a single server]]
+  * The 'Instances' node can contain multiple 'InstanceConfig' elements inside it, and all these instances would run in the same process. This allows mail2bug to scale to serving many instances on a single server (it's been tested with 50+ active instances processing hundreds of emails on a daily basis, with a very minor memory footprint and negligible CPU usage). For more details and advice on setting up multiple instances, see the comment for 'ServiceType' in the [Config file reference](https://github.com/Microsoft/mail2bug/blob/master/Documentation/FullyAnnotatedConfigReference.xml)
+
+
 * __Instance Name__ - used for logging purposes. Pick a name of your liking.
 * __TfsServerConfig__ node - contains the details required for connecting to your TFS server and creating items:
   * __CollectionUri__ - The TFS collection URL for your TFS server. Examples:
