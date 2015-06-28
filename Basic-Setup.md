@@ -9,6 +9,8 @@ The focus is on getting you up and running quickly, skipping over advanced featu
 * A user with permissions to read, create, and update work items in the target TFS project
 * A windows machine to run the service on
   * Needs .NET framework 4.5 or later installed
+  * Requires VS2012 installed
+    * Alternatively, requires copying all relevant TFS related assemblies in the installation directory (Microsoft.TeamFoundation.*.dll)
 * The project binaries - see the project ReadMe.md (on the project home page) for instructions on how to build it
 
 ## Setting up the new service
