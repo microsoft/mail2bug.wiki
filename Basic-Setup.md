@@ -15,7 +15,7 @@ The focus is on getting you up and running quickly, skipping over advanced featu
 
 ## Setting up the new service
 * Create a folder for the Service 
-* Copy all the files from `<project root>\Tolls\DpapiTool\Bin\<Debug|Release>\*` to the service folder
+* Copy all the files from `<project root>\Tools\DpapiTool\Bin\<Debug|Release>\*` to the service folder
 * Copy all the files from `<project root>\Mail2Bug\Bin\<Debug|Release>\*` to the service folder (override any existing files)
 * Create a sub-folder called `Resources` under the service folder - this folder will hold all the configuration files for the mail2bug instances
   * Of course, you can use any other folder name
