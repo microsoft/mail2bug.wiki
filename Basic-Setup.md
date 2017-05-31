@@ -96,6 +96,7 @@ Use the logs to detect
 Common errors that happen upon the first setup:
   * Can't connect to Exchange/EWS 
     * This usually indicates a bad username or password - verify that both are correct
+      * Manifestation is usually an error reading "The Autodiscover service couldn't be located" (see examples [1](https://github.com/Microsoft/mail2bug/issues/68), [2](https://github.com/Microsoft/mail2bug/issues/64))
     * Is there an exception thrown when trying to read the password from the file - that means the file was created when running with user credentials different from the one use to run mail2bug
   * Error when creating a new work item - usually the log would indicate that a specific field was invalid. Make sure the field has a valid default value.
   * Error connecting to TFS
